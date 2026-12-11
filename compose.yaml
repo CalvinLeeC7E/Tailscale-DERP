@@ -1,0 +1,17 @@
+services:
+  derper:
+    image: ${DERP_IMAGE:?Set DERP_IMAGE to your published image or local test tag}
+    restart: unless-stopped
+    user: "65532:65532"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:${DERP_HOST_PORT:-3340}:3340/tcp"
+    volumes:
+      - derper-data:/var/lib/derper
+
+volumes:
+  derper-data:

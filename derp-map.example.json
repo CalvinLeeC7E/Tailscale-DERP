@@ -1,0 +1,20 @@
+{
+  "derpMap": {
+    "regions": {
+      "900": {
+        "RegionID": 900,
+        "RegionCode": "hk-cn2",
+        "RegionName": "Hong Kong CN2",
+        "Nodes": [
+          {
+            "Name": "900a",
+            "RegionID": 900,
+            "HostName": "derp.example.com",
+            "DERPPort": 443,
+            "STUNPort": -1
+          }
+        ]
+      }
+    }
+  }
+}

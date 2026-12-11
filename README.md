@@ -32,15 +32,4 @@ DERP_IMAGE=derper:local bash scripts/smoke-test.sh
 
 3. 将 `derp-map.example.json` 中的区域合并进 Tailnet 策略的 `derpMap.regions`，将 `HostName` 换成外部入口域名。如果区域 ID `900` 已用，请在 `900–999` 中选择一个未用 ID，并同步调整区域键、`RegionID` 和节点名。`DERPPort` 填外部入口的 TLS 端口，示例为 `443`。`STUNPort: -1` 对应关闭的 STUN。
 
-## 验证线路
-
-两端各执行 `tailscale debug derp hk-cn2`。若修改了 `RegionCode`，使用实际值。然后从 `hk-opt` 检查到 `sh-01` 的路径。
-
-```bash
-docker exec tailscale-tailscale-1 tailscale debug derp hk-cn2
-docker exec tailscale-tailscale-1 tailscale ping --c=20 --until-direct=false 100.100.34.82
-```
-
-`via DERP(hk-cn2)` 表示这一轮使用了自建 DERP。若返回 `403`，请检查外部入口的访问规则。若延迟探测通过但 DERP 握手失败，请检查外部入口是否转发了 HTTP/1.1 的 `Upgrade` 和 `Connection` 头。
-
 [Tailscale 上游 derper 文档](https://github.com/tailscale/tailscale/blob/v1.106.4/cmd/derper/README.md) · [Tailnet 策略语法](https://tailscale.com/docs/reference/syntax/policy-file#derpmap)
